@@ -25,6 +25,11 @@ import {
   shapeSchema,
   circleSchema,
   pathSchema,
+  rulesViaSchema,
+  rulesViaRuleSchema,
+  rulesLayerRuleSchema,
+  rulesAutorouteSettingsSchema,
+  rulesDesignSchema,
 } from "./zod-schema"
 
 export type DsnPcbDesign = z.infer<typeof pcbDesignSchema>
@@ -52,3 +57,10 @@ export type Wire = z.infer<typeof wireSchema>
 export type Shape = z.infer<typeof shapeSchema>
 export type Circle = z.infer<typeof circleSchema>
 export type PathShape = z.infer<typeof pathSchema>
+export type RulesVia = z.infer<typeof rulesViaSchema>
+export type RulesViaRule = z.infer<typeof rulesViaRuleSchema>
+export type RulesLayerRule = z.infer<typeof rulesLayerRuleSchema>
+export type RulesAutorouteSettings = z.infer<
+  typeof rulesAutorouteSettingsSchema
+>
+export type DsnRules = z.infer<typeof rulesDesignSchema>

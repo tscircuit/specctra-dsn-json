@@ -54,7 +54,7 @@ function parseSexprNet(data: any[]): Net {
 
   const pinsArray = data.find(
     (item, index) =>
-      index >= pinsIndex && Array.isArray(item) && item[0] === "pins"
+      index >= pinsIndex && Array.isArray(item) && item[0] === "pins",
   )
   if (pinsArray) {
     result.pins = pinsArray.slice(1)
@@ -71,7 +71,7 @@ function parseViaRule(data: any[]): ViaRule {
   }
 }
 
-function parseSexprClass(data: any[]): Class {
+export function parseSexprClass(data: any[]): Class {
   const [name, ...rest] = data
   const result: Class = {
     name,
