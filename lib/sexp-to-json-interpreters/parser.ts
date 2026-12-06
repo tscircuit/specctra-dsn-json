@@ -16,11 +16,40 @@ export function parseSexprParser(elements: any[]): Parser {
       case "host_version":
         parserElement.host_version = values[0]
         break
-      case "constant":
-        parserElement.constant = {
-          ...(parserElement.constant || {}),
-          [values[0][0]]: values[0][1],
+      case "constant": {
+        const [constKey, constVal] = Array.isArray(values[0])
+          ? values[0]
+          : values
+        if (constKey !== undefined && constVal !== undefined) {
+          parserElement.constant = {
+            ...(parserElement.constant || {}),
+            [constKey]: String(constVal),
+          }
         }
+        break
+      }
+      case "write_resolution": {
+        const unit = values[0]
+        const resVal = parseFloat(values[1])
+        if (typeof unit === "string" && !Number.isNaN(resVal)) {
+          parserElement.write_resolution = [
+            ...(parserElement.write_resolution || []),
+            [unit, resVal],
+          ]
+        }
+        break
+      }
+      case "routes_include":
+        parserElement.routes_include = values
+        break
+      case "wires_include":
+        parserElement.wires_include = values[0]
+        break
+      case "case_sensitive":
+        parserElement.case_sensitive = parseOnOffValue(values[0])
+        break
+      case "rotate_first":
+        parserElement.rotate_first = parseOnOffValue(values[0])
         break
       case "generated_by_freeroute":
         parserElement.generated_by_freeroute = true

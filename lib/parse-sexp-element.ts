@@ -52,5 +52,9 @@ export function parseSexpElements(sexp: any[]): DsnPcbDesign {
     }
   })
 
+  if (parsedElements.unit === undefined && parsedElements.resolution?.unit) {
+    parsedElements.unit = parsedElements.resolution.unit
+  }
+
   return pcbDesignSchema.parse(parsedElements)
 }
