@@ -6,8 +6,8 @@ type Layer = "top" | "bottom" | "all"
 interface ParsedPin {
   shape: Shape
   layer: Layer
-  width: number
-  height: number
+  width?: number
+  height?: number
   radius?: number
 }
 
@@ -46,13 +46,15 @@ export const parsePinName = (name: string): ParsedPin => {
     throw new Error(`Unknown pad shape: ${shape}`)
   }
 
-  const parsedResult = parser(rest)
+  const parsedResult: Omit<ParsedPin, "shape" | "layer"> = parser(rest)
   const isRound = shape === "Round"
 
   return {
     shape: isRound ? "circle" : "rect",
     layer: layer ? layerMap[layer as InputLayer] ?? "top" : "top",
-    ...(!isRound
+    ...(!isRound &&
+    parsedResult.width !== undefined &&
+    parsedResult.height !== undefined
       ? { width: mm(parsedResult.width), height: mm(parsedResult.height) }
       : {}),
     ...(parsedResult.radius !== undefined
