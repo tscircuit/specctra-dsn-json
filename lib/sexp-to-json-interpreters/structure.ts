@@ -115,7 +115,7 @@ function parseSexprBoundary(value: any[]): Boundary {
   return boundarySchema.parse(boundaryObject)
 }
 
-function parseSexprControl(value: any[]): Control {
+export function parseSexprControl(value: any[]): Control {
   const controlObj: Partial<Control> = {}
 
   value.forEach((v: any) => {
@@ -126,7 +126,7 @@ function parseSexprControl(value: any[]): Control {
   return controlSchema.parse(controlObj)
 }
 
-function parseSexprAutorouteSettings(value: any[]): AutorouteSettings {
+export function parseSexprAutorouteSettings(value: any[]): AutorouteSettings {
   const settings: Partial<AutorouteSettings> = {}
   const layerRules: any[] = []
 

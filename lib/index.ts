@@ -13,6 +13,15 @@ import {
 import { z } from "zod"
 import { parseSexpElements } from "./parse-sexp-element"
 import type { DsnPcbDesign } from "./types"
+export { parseRulesToJson, parseRulesSexpElements } from "./parse-rules"
+export type {
+  DsnPcbDesign,
+  DsnRules,
+  RulesAutorouteSettings,
+  RulesLayerRule,
+  RulesVia,
+  RulesViaRule,
+} from "./types"
 
 export const parseDsnToJson = (dsnRaw: string): DsnPcbDesign => {
   // Many files feature a line that breaks the s-expression parser
