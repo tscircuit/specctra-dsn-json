@@ -7,6 +7,7 @@ import {
   parseSexprWiring,
 } from "./sexp-to-json-interpreters"
 import type { DsnPcbDesign } from "./types"
+import { normalizePcbDesign } from "./fast-validate"
 import { pcbDesignSchema } from "./zod-schema"
 
 export function parseSexpElements(sexp: any[]): DsnPcbDesign {
@@ -52,5 +53,7 @@ export function parseSexpElements(sexp: any[]): DsnPcbDesign {
     }
   })
 
-  return pcbDesignSchema.parse(parsedElements)
+  return (
+    normalizePcbDesign(parsedElements) ?? pcbDesignSchema.parse(parsedElements)
+  )
 }

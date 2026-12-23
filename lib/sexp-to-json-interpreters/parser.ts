@@ -1,4 +1,5 @@
 import { parseOnOffValue } from "."
+import { normalizeParser } from "../fast-validate"
 import type { Parser } from "../types"
 import { parserSchema } from "../zod-schema"
 
@@ -28,5 +29,5 @@ export function parseSexprParser(elements: any[]): Parser {
     }
   })
 
-  return parserSchema.parse(parserElement)
+  return normalizeParser(parserElement) ?? parserSchema.parse(parserElement)
 }

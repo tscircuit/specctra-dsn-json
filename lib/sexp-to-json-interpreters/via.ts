@@ -1,4 +1,5 @@
 import type { Via } from "lib/types"
+import { normalizeVia } from "../fast-validate"
 import { viaSchema } from "lib/zod-schema"
 
 export function parseSexprVia(value: any[]): Via {
@@ -25,7 +26,7 @@ export function parseSexprVia(value: any[]): Via {
     parseSparePadstacks(result, rest)
   }
 
-  return viaSchema.parse(result)
+  return normalizeVia(result) ?? viaSchema.parse(result)
 }
 
 function isCoordinates(values: any[]): boolean {

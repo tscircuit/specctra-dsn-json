@@ -1,3 +1,8 @@
+import {
+  normalizeImage,
+  normalizeLibrary,
+  normalizePadstack,
+} from "../fast-validate"
 import { librarySchema, imageSchema, padstackSchema } from "../zod-schema"
 import type { Library, Image, Padstack } from "../types"
 import { parseSexprShape } from "./shape"
@@ -19,7 +24,7 @@ export function parseSexprLibrary(elements: any[]): Library {
     return acc
   }, [])
 
-  return librarySchema.parse(parsed)
+  return normalizeLibrary(parsed) ?? librarySchema.parse(parsed)
 }
 
 function parseSexprImage(value: any[]): Image {
@@ -47,7 +52,7 @@ function parseSexprImage(value: any[]): Image {
     }
   })
 
-  return imageSchema.parse(image)
+  return normalizeImage(image) ?? imageSchema.parse(image)
 }
 
 function parseSexprPin(data: any[]): NonNullable<Image["pins"]>[number] {
@@ -89,5 +94,5 @@ function parseSexprPadstack(value: any[]): Padstack {
     }
   })
 
-  return padstackSchema.parse(padstack)
+  return normalizePadstack(padstack) ?? padstackSchema.parse(padstack)
 }

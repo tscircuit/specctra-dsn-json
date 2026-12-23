@@ -1,4 +1,5 @@
 import type { Keepout } from "lib/types"
+import { normalizeKeepout } from "../fast-validate"
 import { keepoutSchema } from "lib/zod-schema"
 import { SHAPE_NAMES, parseSexprShape } from "./shape"
 
@@ -19,5 +20,5 @@ export function parseSexprKeepout(value: any[]): Keepout {
     }
   })
 
-  return keepoutSchema.parse(keepoutObj)
+  return normalizeKeepout(keepoutObj) ?? keepoutSchema.parse(keepoutObj)
 }

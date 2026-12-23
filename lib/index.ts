@@ -1,4 +1,5 @@
 import parseSExpression from "s-expression"
+import { parseSExpressionFast } from "./fast-sexp"
 import { replaceStringClassesDeep } from "./replaceStringClassesDeep"
 import {
   librarySchema,
@@ -22,10 +23,18 @@ export const parseDsnToJson = (dsnRaw: string): DsnPcbDesign => {
   const dsn = dsnRaw.replace(`(string_quote ")`, "")
 
   // NOTE: this does not throw- it will return an error if parsing fails
-  const sexpr = parseSExpression(dsn)
+  let sexpr: any
+  let parsedFast = false
+  try {
+    sexpr = parseSExpressionFast(dsn)
+    parsedFast = true
+  } catch {
+    sexpr = parseSExpression(dsn)
+  }
 
   // recursively replace String class instances with regular strings
-  replaceStringClassesDeep(sexpr)
+  // (the fast scanner already returns plain strings)
+  if (!parsedFast) replaceStringClassesDeep(sexpr)
 
   return parseSexpElements(sexpr)
 }

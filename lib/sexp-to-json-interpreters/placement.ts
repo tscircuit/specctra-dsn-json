@@ -1,3 +1,4 @@
+import { normalizePlacement } from "../fast-validate"
 import { placementSchema } from "../zod-schema"
 import type { Placement, Place } from "../types"
 
@@ -19,7 +20,7 @@ export function parseSexprPlacement(elements: any[]): Placement {
     placement.push(componentPlacement)
   })
 
-  return placementSchema.parse(placement)
+  return normalizePlacement(placement) ?? placementSchema.parse(placement)
 }
 
 function parsePlace(placeElement: any[]): Place {

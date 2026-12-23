@@ -1,4 +1,5 @@
 import type { Network, Net, ViaRule, Class } from "../types"
+import { normalizeNetwork } from "../fast-validate"
 import { networkSchema } from "../zod-schema"
 import { parseSexprRule } from "./rule"
 import { parseSexprVia } from "./via"
@@ -36,7 +37,7 @@ export function parseSexprNetwork(elements: any[]): Network {
     }
   })
 
-  return networkSchema.parse(result)
+  return normalizeNetwork(result) ?? networkSchema.parse(result)
 }
 
 function parseSexprNet(data: any[]): Net {
