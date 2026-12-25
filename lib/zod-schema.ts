@@ -105,7 +105,7 @@ export const ruleSchema = z.object({
       z.object({
         value: z.number(),
         type: z.string().optional(),
-      })
+      }),
     )
     .optional(),
   length: z
@@ -143,17 +143,17 @@ export const autorouteSettingsSchema = z.object({
       preferred_direction: z.enum(["horizontal", "vertical"]),
       preferred_direction_trace_costs: z.number(),
       against_preferred_direction_trace_costs: z.number(),
-    })
+    }),
   ),
 })
 
 // Structure schema
 export const structureSchema = z.object({
-  layers: z.array(layerSchema),
-  boundaries: z.array(boundarySchema),
+  layers: z.array(layerSchema).default([]),
+  boundaries: z.array(boundarySchema).default([]),
   keepouts: z.array(keepoutSchema).optional(),
-  via: viaSchema,
-  rules: z.array(ruleSchema),
+  via: viaSchema.optional(),
+  rules: z.array(ruleSchema).default([]),
   snap_angle: z.enum(["fortyfive_degree", "ninety_degree"]).optional(),
   control: controlSchema.optional(),
   autoroute_settings: autorouteSettingsSchema.optional(),
@@ -174,7 +174,7 @@ export const placeSchema = z.object({
       z.object({
         pin_id: z.string(),
         clearance_class: z.string(),
-      })
+      }),
     )
     .optional(),
 })
@@ -184,7 +184,7 @@ export const placementSchema = z.array(
   z.object({
     component: z.string(),
     places: z.array(placeSchema),
-  })
+  }),
 )
 
 // Image schema
@@ -198,7 +198,7 @@ export const imageSchema = z.object({
       x: z.number(),
       y: z.number(),
       rotate: z.number().optional(),
-    })
+    }),
   ),
   keepouts: z.array(keepoutSchema).optional(),
   side: sideSchema.optional(),
@@ -220,8 +220,8 @@ export const librarySchema = z.array(
     .or(
       z.object({
         padstack: padstackSchema,
-      })
-    )
+      }),
+    ),
 )
 
 // Net schema
@@ -274,12 +274,12 @@ export const wiringSchema = z.object({
 // Main PCB Design schema
 export const pcbDesignSchema = z.object({
   pcb_id: z.string(),
-  parser: parserSchema,
+  parser: parserSchema.default({}),
   resolution: resolutionSchema,
   unit: z.string(),
   structure: structureSchema,
-  placement: placementSchema,
-  library: librarySchema,
-  network: networkSchema,
-  wiring: wiringSchema,
+  placement: placementSchema.default([]),
+  library: librarySchema.default([]),
+  network: networkSchema.default({}),
+  wiring: wiringSchema.default({ wires: [], vias: [] }),
 })

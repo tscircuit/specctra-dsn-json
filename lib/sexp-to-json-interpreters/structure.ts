@@ -1,24 +1,22 @@
 import { parseOnOffValue } from "."
+import type { AutorouteSettings, Control, Layer, Structure } from "../types"
 import {
-  structureSchema,
-  layerSchema,
-  boundarySchema,
-  controlSchema,
   autorouteSettingsSchema,
+  controlSchema,
+  layerSchema,
+  structureSchema,
 } from "../zod-schema"
-import type {
-  Structure,
-  Layer,
-  Boundary,
-  Control,
-  AutorouteSettings,
-} from "../types"
-import { parseSexprKeepout as parseSexprKeepout } from "./keepout"
-import { parseSexprRule as parseSexprRule } from "./rule"
+import { parseSexprKeepout } from "./keepout"
+import { parseSexprRule } from "./rule"
+import { parseSexprShape } from "./shape"
 import { parseSexprVia } from "./via"
 
 export function parseSexprStructure(elements: any[]): Structure {
-  const parsed: Partial<Structure> = {}
+  const parsed: Partial<Structure> = {
+    layers: [],
+    boundaries: [],
+    rules: [],
+  }
 
   elements.forEach((element) => {
     const [key, ...value] = element
@@ -30,7 +28,7 @@ export function parseSexprStructure(elements: any[]): Structure {
         break
       case "boundary":
         parsed.boundaries = parsed.boundaries || []
-        parsed.boundaries.push(parseSexprBoundary(value[0]))
+        parsed.boundaries.push(parseSexprShape(value[0]))
         break
       case "keepout":
         parsed.keepouts = parsed.keepouts || []
@@ -70,49 +68,21 @@ function parseSexprLayer(value: any[]): Layer {
   const layerObj: Partial<Layer> = { name }
 
   properties.forEach((prop) => {
+    if (!Array.isArray(prop)) return
     const [key, val] = prop
     if (key === "type") {
       layerObj.type = val
-    } else if (key === "property") {
+    } else if (key === "direction") {
+      layerObj.direction = val
+    } else if (key === "cost") {
+      layerObj.cost = parseFloat(val)
+    } else if (key === "property" && Array.isArray(val)) {
       layerObj.properties = layerObj.properties || {}
       layerObj.properties[val[0]] = val[1]
     }
   })
 
   return layerSchema.parse(layerObj)
-}
-
-function parseSexprBoundary(value: any[]): Boundary {
-  const [boundaryType, boundaryLayer, ...rest] = value
-
-  let boundaryWidth: number | undefined
-  let coordinatesStartIndex = 0
-
-  if (rest.length % 2 !== 0) {
-    boundaryWidth = parseFloat(rest[0])
-    coordinatesStartIndex = 1
-  }
-
-  const coordinates: [number, number][] = rest
-    .slice(coordinatesStartIndex)
-    .reduce((acc: [number, number][], curr: string, index: number) => {
-      if (index % 2 === 0) {
-        acc.push([
-          parseFloat(curr),
-          parseFloat(rest[coordinatesStartIndex + index + 1]),
-        ])
-      }
-      return acc
-    }, [])
-
-  const boundaryObject: Partial<Boundary> = {
-    type: boundaryType,
-    layer: boundaryLayer,
-    coordinates,
-    ...(boundaryWidth !== undefined && { width: boundaryWidth }),
-  }
-
-  return boundarySchema.parse(boundaryObject)
 }
 
 function parseSexprControl(value: any[]): Control {

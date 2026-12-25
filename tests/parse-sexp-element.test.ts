@@ -1,8 +1,8 @@
-import { test, expect } from "bun:test"
-import { parseSexpElements } from "../lib/parse-sexp-element"
+import { expect, test } from "bun:test"
 import { readFileSync } from "node:fs"
+import { parseSexpElements } from "../lib/parse-sexp-element"
 
-test.skip("parseSexpElement parses s-expression array representation without throwing", (t) => {
+test("parseSexpElement parses s-expression array representation without throwing", () => {
   const sampleData = JSON.parse(
     readFileSync("./tests/assets/simple2.json", "utf8"),
   )

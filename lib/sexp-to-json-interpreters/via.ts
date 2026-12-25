@@ -59,16 +59,17 @@ function parseProperties(result: Partial<Via>, properties: any[]): void {
 }
 
 function parseSparePadstacks(result: Partial<Via>, values: any[]): void {
-  if (values.length === 1 && typeof values[0] === "string") {
-    result.spare_padstacks = [values[0]]
-  } else if (
-    values.length === 2 &&
-    typeof values[0] === "string" &&
-    typeof values[1] === "string"
-  ) {
-    result.spare_padstacks = [values[0]]
-    result.property = values[1]
-  } else {
-    result.spare_padstacks = values.filter((v) => typeof v === "string")
+  const spares: string[] = []
+  for (const v of values) {
+    if (typeof v === "string") {
+      spares.push(v)
+    } else if (
+      Array.isArray(v) &&
+      v[0] === "property" &&
+      typeof v[1] === "string"
+    ) {
+      result.property = v[1]
+    }
   }
+  result.spare_padstacks = spares
 }
