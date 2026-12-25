@@ -105,7 +105,7 @@ export const ruleSchema = z.object({
       z.object({
         value: z.number(),
         type: z.string().optional(),
-      })
+      }),
     )
     .optional(),
   length: z
@@ -143,7 +143,7 @@ export const autorouteSettingsSchema = z.object({
       preferred_direction: z.enum(["horizontal", "vertical"]),
       preferred_direction_trace_costs: z.number(),
       against_preferred_direction_trace_costs: z.number(),
-    })
+    }),
   ),
 })
 
@@ -174,7 +174,7 @@ export const placeSchema = z.object({
       z.object({
         pin_id: z.string(),
         clearance_class: z.string(),
-      })
+      }),
     )
     .optional(),
 })
@@ -184,7 +184,7 @@ export const placementSchema = z.array(
   z.object({
     component: z.string(),
     places: z.array(placeSchema),
-  })
+  }),
 )
 
 // Image schema
@@ -198,7 +198,7 @@ export const imageSchema = z.object({
       x: z.number(),
       y: z.number(),
       rotate: z.number().optional(),
-    })
+    }),
   ),
   keepouts: z.array(keepoutSchema).optional(),
   side: sideSchema.optional(),
@@ -220,8 +220,8 @@ export const librarySchema = z.array(
     .or(
       z.object({
         padstack: padstackSchema,
-      })
-    )
+      }),
+    ),
 )
 
 // Net schema
@@ -282,4 +282,54 @@ export const pcbDesignSchema = z.object({
   library: librarySchema,
   network: networkSchema,
   wiring: wiringSchema,
+})
+
+// Specctra Rules (*.rules) schemas
+export const rulesViaSchema = z.object({
+  name: z.string(),
+  padstack: z.string(),
+  clearance_class: z.string().optional(),
+})
+
+export const rulesViaRuleSchema = z.object({
+  name: z.string(),
+  vias: z.array(z.string()),
+})
+
+export const rulesLayerRuleSchema = z.object({
+  name: z.string(),
+  active: z.union([z.string(), z.boolean()]).optional(),
+  preferred_direction: z.string().optional(),
+  preferred_direction_trace_costs: z.number().optional(),
+  against_preferred_direction_trace_costs: z.number().optional(),
+  rule: ruleSchema.optional(),
+})
+
+export const rulesAutorouteSettingsSchema = z.object({
+  fanout: z.union([z.string(), z.boolean()]).optional(),
+  autoroute: z.union([z.string(), z.boolean()]).optional(),
+  postroute: z.union([z.string(), z.boolean()]).optional(),
+  vias: z.union([z.string(), z.boolean()]).optional(),
+  via_costs: z.number().optional(),
+  plane_via_costs: z.number().optional(),
+  start_ripup_costs: z.number().optional(),
+  start_pass_no: z.number().optional(),
+  layer_rule: z.array(rulesLayerRuleSchema).optional(),
+})
+
+export const rulesDesignSchema = z.object({
+  design_type: z.string().optional(),
+  pcb_id: z.string(),
+  resolution: resolutionSchema.optional(),
+  unit: z.string().optional(),
+  snap_angle: z.enum(["fortyfive_degree", "ninety_degree", "none"]).optional(),
+  autoroute_settings: rulesAutorouteSettingsSchema.optional(),
+  control: controlSchema.optional(),
+  rules: z.array(ruleSchema),
+  padstacks: z.array(padstackSchema),
+  vias: z.array(rulesViaSchema),
+  via_rules: z.array(rulesViaRuleSchema),
+  classes: z.array(classSchema),
+  clearance_classes: z.record(z.string(), z.array(z.string())).optional(),
+  keepouts: z.array(keepoutSchema).optional(),
 })
