@@ -1,18 +1,20 @@
 import parseSExpression from "s-expression"
+import { z } from "zod"
+import { parseSexpElements } from "./parse-sexp-element"
 import { replaceStringClassesDeep } from "./replaceStringClassesDeep"
+import type { DsnPcbDesign } from "./types"
 import {
   librarySchema,
   networkSchema,
-  pcbDesignSchema,
   parserSchema,
+  pcbDesignSchema,
   placementSchema,
   resolutionSchema,
   structureSchema,
   wiringSchema,
 } from "./zod-schema"
-import { z } from "zod"
-import { parseSexpElements } from "./parse-sexp-element"
-import type { DsnPcbDesign } from "./types"
+
+export { convertDsnJsonToTscircuitSoupJson } from "./convert-dsn-json-to-soup"
 
 export const parseDsnToJson = (dsnRaw: string): DsnPcbDesign => {
   // Many files feature a line that breaks the s-expression parser
