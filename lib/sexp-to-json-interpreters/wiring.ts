@@ -1,4 +1,5 @@
 import type { Wiring, Wire } from "../types"
+import { normalizeWire, normalizeWiring } from "../fast-validate"
 import { wireSchema, wiringSchema } from "../zod-schema"
 import { parseSexprVia as parseSexprVia } from "./via"
 import { parseSexprShape, SHAPE_NAMES } from "./shape"
@@ -24,7 +25,7 @@ export function parseSexprWiring(elements: any[]): Wiring {
     }
   })
 
-  return wiringSchema.parse(result)
+  return normalizeWiring(result) ?? wiringSchema.parse(result)
 }
 
 function parseSexprWire(data: any[]): Wire {
@@ -51,5 +52,5 @@ function parseSexprWire(data: any[]): Wire {
     }
   })
 
-  return wireSchema.parse(result)
+  return normalizeWire(result) ?? wireSchema.parse(result)
 }

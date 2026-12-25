@@ -1,4 +1,5 @@
 import type { Rule } from "lib/types"
+import { normalizeRule } from "../fast-validate"
 import { ruleSchema } from "lib/zod-schema"
 
 export function parseSexprRule(value: any[]): Rule {
@@ -22,5 +23,5 @@ export function parseSexprRule(value: any[]): Rule {
     }
   })
 
-  return ruleSchema.parse(ruleObj)
+  return normalizeRule(ruleObj) ?? ruleSchema.parse(ruleObj)
 }

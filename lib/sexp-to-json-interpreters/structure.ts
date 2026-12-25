@@ -1,5 +1,12 @@
 import { parseOnOffValue } from "."
 import {
+  normalizeAutorouteSettings,
+  normalizeControl,
+  normalizeLayer,
+  normalizeShape,
+  normalizeStructure,
+} from "../fast-validate"
+import {
   structureSchema,
   layerSchema,
   boundarySchema,
@@ -62,7 +69,7 @@ export function parseSexprStructure(elements: any[]): Structure {
     }
   })
 
-  return structureSchema.parse(parsed)
+  return normalizeStructure(parsed) ?? structureSchema.parse(parsed)
 }
 
 function parseSexprLayer(value: any[]): Layer {
@@ -79,7 +86,7 @@ function parseSexprLayer(value: any[]): Layer {
     }
   })
 
-  return layerSchema.parse(layerObj)
+  return normalizeLayer(layerObj) ?? layerSchema.parse(layerObj)
 }
 
 function parseSexprBoundary(value: any[]): Boundary {
@@ -112,7 +119,7 @@ function parseSexprBoundary(value: any[]): Boundary {
     ...(boundaryWidth !== undefined && { width: boundaryWidth }),
   }
 
-  return boundarySchema.parse(boundaryObject)
+  return normalizeShape(boundaryObject) ?? boundarySchema.parse(boundaryObject)
 }
 
 function parseSexprControl(value: any[]): Control {
@@ -123,7 +130,7 @@ function parseSexprControl(value: any[]): Control {
     ;(controlObj as any)[key] = parseOnOffValue(val)
   })
 
-  return controlSchema.parse(controlObj)
+  return normalizeControl(controlObj) ?? controlSchema.parse(controlObj)
 }
 
 function parseSexprAutorouteSettings(value: any[]): AutorouteSettings {
@@ -153,5 +160,8 @@ function parseSexprAutorouteSettings(value: any[]): AutorouteSettings {
     settings.layer_rule = layerRules
   }
 
-  return autorouteSettingsSchema.parse(settings)
+  return (
+    normalizeAutorouteSettings(settings) ??
+    autorouteSettingsSchema.parse(settings)
+  )
 }
